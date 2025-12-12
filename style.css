@@ -1,0 +1,259 @@
+:root {
+    --bg-dark: #0f0f13;
+    --text-main: #ffffff;
+    --text-sub: #a1a1aa;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.2);
+    --primary-glow: rgba(120, 119, 198, 0.4);
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    /* Prevent FOUC slightly */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Backgrounds */
+.bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('assets/bg.png') no-repeat center center/cover;
+    z-index: -2;
+    filter: brightness(0.6);
+}
+
+.bg-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(60px); /* Heavy blur for abstract feel */
+    -webkit-backdrop-filter: blur(60px);
+    z-index: -1;
+    background: rgba(15, 15, 19, 0.6); /* Dark overlay */
+}
+
+/* Layout */
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.profile-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    opacity: 0; /* JS handles fade in */
+    transform: translateY(20px);
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--glass-highlight), transparent);
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(0,0,0,0.2);
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 16px;
+    height: 16px;
+    background-color: #10b981;
+    border: 3px solid var(--bg-dark);
+    border-radius: 50%;
+    box-shadow: 0 0 10px #10b981;
+}
+
+.username {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+.bio {
+    color: var(--text-sub);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.social-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+.social-row a {
+    color: var(--text-sub);
+    font-size: 1.25rem;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-row a:hover {
+    color: var(--text-main);
+    transform: translateY(-2px);
+}
+
+/* Links List */
+.links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    perspective: 1000px; /* For potential 3D effects */
+}
+
+.link-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-main);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 1rem;
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    /* For Tilt 3D effect base */
+    transform-style: preserve-3d;
+}
+
+.card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    transform: translateX(-100%) translateZ(0);
+    transition: transform 0.6s;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.link-card:hover .card-bg {
+    transform: translateX(100%) translateZ(0);
+}
+
+.link-card:hover {
+    background: rgba(255, 255, 255, 0.08); /* Slightly lighter */
+    border-color: var(--glass-highlight);
+    /* translateY is handled by Js Tilt or replaced here if JS disabled. 
+       Let's stick to CSS hover for transform base, JS will override if active.
+    */
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+}
+
+.icon-box {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.4rem;
+    margin-right: 1rem;
+    z-index: 1;
+    transition: transform 0.3s;
+    /* subtle gradient bg unique to icon */
+    background: rgba(255,255,255,0.03); 
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.link-card:hover .icon-box {
+    transform: scale(1.1) rotate(5deg) translateZ(10px);
+}
+
+/* Icon specific colors */
+.twitter { color: #1DA1F2; }
+.instagram { color: #E1306C; }
+.youtube { color: #FF0000; }
+.github { color: #f0f6fc; }
+.website { color: #2ecc71; }
+
+
+.link-text {
+    flex-grow: 1;
+    font-weight: 500;
+    font-size: 1rem;
+    z-index: 1;
+    transform: translateZ(5px);
+}
+
+.share-icon {
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1;
+}
+
+.link-card:hover .share-icon {
+    opacity: 1;
+    transform: translateX(0);
+    color: var(--text-main);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* Animations Class */
+.fade-in-active {
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
